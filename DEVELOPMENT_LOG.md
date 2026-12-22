@@ -49,3 +49,33 @@
   Lite XL names; RSS single-sample variance ~±3 MB.
 - **Human review status:** scope authorized by user 2026-12-22; branding/CI
   diff pending user's review of this commit. No IDE features added.
+
+## 2026-12-22 — GitHub publication + CI validation (AI agent)
+
+- **What:** Created public repo and pushed preserved history (`main` +
+  `v2.1.8` tag) for end-to-end GitHub Actions validation. No code changes
+  beyond CI bundle-step fixes; Milestone 2 not started.
+- **Account discrepancy (resolved with user):** `muhammodnader-design` does
+  not exist on github.com (API 404); the gh token belongs to `Nexo186`
+  (matches git identity `NeXo`). User approved pushing to
+  **Nexo186/photon** instead. Repo: https://github.com/Nexo186/photon
+- **CI runs (all Photon CI):**
+  - `51115799641` (workflow_dispatch, 6c9195c): both jobs **compiled Photon**
+    (incl. static SDL3); Bundle failed — Windows: meson destdir relative to
+    build dir vs `cd photon-bundle`; Linux: host `meson` not found (127).
+  - `51116894003` (push, 93016be): Windows **green incl. artifact**; Linux
+    still 127 — stray host `meson install` line left in Bundle step.
+  - `51117757289` (push, e369a5a): **both jobs green**, artifacts uploaded
+    (`photon-windows-x86_64` 3,517 KB, `photon-linux-x86_64` 3,602 KB).
+    Only warning: Node 20 actions deprecation notice (upstream-pinned
+    checkout/upload-artifact v4; cosmetic for now).
+- **Tests performed:** three full CI runs watched to completion; artifact
+  listing verified via API. First-push run registration raced default-branch
+  creation (hence the initial dispatch); subsequent push triggers fire.
+- **Known failures:** the two Bundle failures above (fixed, commits
+  93016be/e369a5a). Linux/macOS packaging names still Lite XL (tracked M5).
+- **Uncertainties:** artifacts are CI bundles, not signed releases; bundle
+  contains meson subproject metadata (noted in BASELINE.md).
+- **Human review status:** owner substitution approved by user in-session;
+  Milestone 2 scoping (LSP, workspace, git, terminal, tasks + dependency
+  budget, protecting the 27–30 MB baseline) is next, code later.
