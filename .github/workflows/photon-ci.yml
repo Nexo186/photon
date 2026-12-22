@@ -33,8 +33,8 @@ jobs:
       - name: Bundle
         shell: msys2 {0}
         run: |
-          meson install -C build --destdir photon-bundle
-          cd photon-bundle && zip -r ../photon-windows-x86_64.zip . 
+          meson install -C build --destdir "$PWD/photon-bundle"
+          cd photon-bundle && zip -r ../photon-windows-x86_64.zip .
       - uses: actions/upload-artifact@v4
         with:
           name: photon-windows-x86_64
@@ -49,7 +49,9 @@ jobs:
         uses: docker://ghcr.io/lite-xl/lite-xl-build-box-manylinux:v4
         with:
           entrypoint: /entrypoint.sh
-          args: bash scripts/build.sh --release --forcefallback --portable -b build
+          args: |
+            bash scripts/build.sh --release --forcefallback --portable -b build
+            meson install -C build --destdir photon-bundle
       - name: Bundle
         run: |
           meson install -C build --destdir photon-bundle
