@@ -79,3 +79,26 @@
 - **Human review status:** owner substitution approved by user in-session;
   Milestone 2 scoping (LSP, workspace, git, terminal, tasks + dependency
   budget, protecting the 27–30 MB baseline) is next, code later.
+
+## 2026-12-22 — Milestone 2 scoping (AI agent, investigation only)
+
+- **What:** Inspected Lite XL plugin ecosystem for LSP, project/workspace,
+  git, terminal, build/tasks/diagnostics (clones in `.research/plugins/`:
+  lite-xl-lsp, lite-xl-scm, lite-xl-terminal, lintplus, lite-xl-ide,
+  lite-xl-widgets, lite-xl-plugins, lite-xl-lsp-servers) + Photon core
+  inventory. Wrote MILESTONE2_SCOPING.md (Native/Plugin/External split per
+  area + dependency budget) and BENCHMARKS.md. **No implementation.**
+- **Tests performed (benchmarks):** cold startup empty median 176 ms / idle
+  28.7 MB (n=5); cold startup with medium project (Helix, 2,016 files)
+  median 282 ms / idle 30.7 MB (n=3); project+3 files RSS flat ~28 MB/10 s.
+  Method and caveats in BENCHMARKS.md.
+- **Key findings:** lite-xl-lsp MIT active (7,468 LOC + widgets 9,981 LOC);
+  lite-xl-terminal MIT active, native ≤1 lib, zero third-party deps;
+  lite-xl-scm MIT but stagnant since 2023-05; **lintplus and lite-xl-ide
+  have no LICENSE → cannot be vendored**, clean-room or license-request only;
+  core already ships treeview/workspace/projectsearch + `.lite_project.lua`.
+- **Failures/uncertainties:** single-machine benchmarks; git fork-vs-rewrite
+  and terminal CI build unresolved until implementation spikes.
+- **Human review status: PENDING.** Decisions requested in scoping §8
+  (fork lsp+widgets, terminal native exception, clean-room tasks, git spike).
+  No feature code until reviewed.
