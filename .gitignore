@@ -1,8 +1,12 @@
+.research/
 build*/
 .build*/
 lhelper/
 submodules/
 subprojects/*/
+!subprojects/*.wrap
+!subprojects/packagefiles/
+!subprojects/packagefiles/**
 /appimage*
 .vscode
 .cache
@@ -19,6 +23,8 @@ compile_commands.json
 error.txt
 lite-xl*
 LiteXL*
+photon*
+Photon*
 
 !resources/windows/*.diff
 !resources/windows/*.exe.manifest.in
