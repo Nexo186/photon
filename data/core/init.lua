@@ -795,7 +795,7 @@ function core.init()
     end
   end
   if not project_dir_abs then
-    system.show_fatal_error("Error", "Please restart Lite XL with a readable project directory.")
+    system.show_fatal_error("Error", "Please restart Photon with a readable project directory.")
     os.exit(1)
   end
 
@@ -1305,7 +1305,7 @@ end
 
 
 function core.compose_window_title(title)
-  return (title == "" or title == nil) and "Lite XL" or title .. " - Lite XL"
+  return (title == "" or title == nil) and "Photon" or title .. " - Photon"
 end
 
 

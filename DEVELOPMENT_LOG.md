@@ -22,3 +22,30 @@
 - **Decision:** recommend Lite XL hard fork (MIT), Lapce fallback. Full reasoning:
   MILESTONE0_REPORT.md. **Human review status: PENDING — especially the decision
   to accept hard-fork divergence from Lite XL given its no-AI-contributions policy.**
+
+## 2026-12-22 — Milestone 1: fork, branding, reproducible build (AI agent)
+
+- **Authorization:** user explicitly accepted the hard-fork approach and
+  authorized Milestone 1 (no IDE features). MIT obligations acknowledged:
+  preserve notices, no implied upstream endorsement, no upstream submissions.
+- **What:** Imported Lite XL v2.1.8 (commit 0af4dae) with full history as
+  `upstream` remote; Photon docs commit `2f86acf`. Built unmodified v2.1.8 via
+  upstream `scripts/build.sh` under MSYS2 UCRT64 (installed `meson`, `ninja`,
+  `cmake`, `git` into the existing MSYS2 toolchain; SDL 3.2.14 built statically
+  by build.sh — this resolves the Milestone 0 raw-Meson SDL3 failure properly).
+  Applied minimal branding (see UPSTREAM.md), replaced upstream CI workflow
+  with `photon-ci.yml` (Windows MSYS2 + Linux build-box), rebuilt, re-measured.
+- **Tests performed:** unmodified baseline bundle 9.57 MB / zip 3.69 MB /
+  RSS 26.5–29.5 MB; Photon 0.1.0 bundle 9.57 MB / zip 3.69 MB / RSS 29.4 MB
+  (same method/machine; BASELINE.md). Photon process launched and stayed alive.
+- **Failures encountered (all fixed, none hidden):** (1) M0 raw `meson setup`
+  failed — no SDL3/pkg-config; resolved by using upstream build.sh + MSYS2.
+  (2) First MSYS2 build failed — `git` missing from MSYS2 PATH for Meson wrap
+  download; installed MSYS2 git. (3) First Photon build failed —
+  `resources/windows/manifest.rc` still referenced `lite-xl.exe.manifest`;
+  fixed the reference, clean rebuild succeeded.
+- **Uncertainties:** GitHub Actions workflow written but not yet executed on
+  GitHub (no Photon remote exists yet); Linux/macOS packaging still carries
+  Lite XL names; RSS single-sample variance ~±3 MB.
+- **Human review status:** scope authorized by user 2026-12-22; branding/CI
+  diff pending user's review of this commit. No IDE features added.

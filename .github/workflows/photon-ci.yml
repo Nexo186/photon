@@ -1,0 +1,60 @@
+name: Photon CI
+
+# Modeled on Lite XL's upstream Windows (MSYS2) and Linux (build-box) jobs.
+# scripts/build.sh downloads and statically builds SDL 3.2.14, then builds
+# Photon with Meson/Ninja and force-fallback wraps (Lua, PCRE2, FreeType2).
+# No --addons, no LPM: the portable bundle is self-contained and offline.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build_windows:
+    name: Windows (MSYS2 UCRT64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: git zip patch
+          pacboy: >-
+            gcc:p
+            meson:p
+            cmake:p
+            ninja:p
+            pkg-config:p
+      - name: Build
+        shell: msys2 {0}
+        run: bash scripts/build.sh --portable --release --forcefallback -b build
+      - name: Bundle
+        shell: msys2 {0}
+        run: |
+          meson install -C build --destdir photon-bundle
+          cd photon-bundle && zip -r ../photon-windows-x86_64.zip . 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photon-windows-x86_64
+          path: photon-windows-x86_64.zip
+
+  build_linux:
+    name: Linux (build box)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        uses: docker://ghcr.io/lite-xl/lite-xl-build-box-manylinux:v4
+        with:
+          entrypoint: /entrypoint.sh
+          args: bash scripts/build.sh --release --forcefallback --portable -b build
+      - name: Bundle
+        run: |
+          meson install -C build --destdir photon-bundle
+          tar -czf photon-linux-x86_64.tar.gz -C photon-bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photon-linux-x86_64
+          path: photon-linux-x86_64.tar.gz

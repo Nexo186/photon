@@ -1,6 +1,6 @@
-project('lite-xl',
+project('photon',
     ['c'],
-    version : '2.1.8',
+    version : '0.1.0',
     license : 'MIT',
     meson_version : '>= 0.56',
     default_options : [
@@ -74,7 +74,7 @@ if get_option('portable') or host_machine.system() == 'windows'
     lite_datadir = '/data'
     configure_file(
         input: 'resources' / 'windows' / 'lite-xl.exe.manifest.in',
-        output: 'lite-xl.exe.manifest',
+        output: 'photon.exe.manifest',
         configuration: conf_data
     )
 elif get_option('bundle') and host_machine.system() == 'darwin'

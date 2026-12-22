@@ -24,9 +24,25 @@ Lite XL is not affiliated with or endorsing Photon.
 - `.gitignore`: upstream rules plus Photon rules (`.research/`, `photon*`).
 - No source, build, or behavior changes.
 
-### Later commits (each recorded here when made)
-- (pending) Branding + CI commit: binary/project rename, Photon CI workflow,
-  baseline measurements. Enumerated in DEVELOPMENT_LOG.md.
+### Commit: Photon M1 branding + CI (2026-12-22)
+Minimal identity change only — no behavior or feature changes:
+- `meson.build`: project `photon`, version `0.1.0`, manifest output
+  `photon.exe.manifest`.
+- `src/meson.build`: executable renamed `photon`.
+- `src/main.c`: app metadata/title strings → Photon (`org.photon.Photon`);
+  `PHOTON_RUNTIME` env var added (falls back to `LITE_XL_RUNTIME`).
+- `data/core/start.lua`: config/data dirs `.config/photon`, `share/photon`.
+- `data/core/init.lua`: window title and restart-error text → Photon.
+- `resources/windows/lite-xl.exe.manifest.in`: assembly name → `Photon.*`.
+- `resources/windows/manifest.rc`: references `photon.exe.manifest`.
+- `scripts/build.sh`: root-dir message, SDL vendor info, PGO binary path.
+- `.github/workflows/build.yml` (upstream) replaced by `photon-ci.yml`
+  (Windows MSYS2 UCRT64 + Linux build-box jobs modeled on upstream's);
+  upstream workflow remains in git history at v2.1.8.
+- Added `BASELINE.md` (measured sizes/RSS before vs after branding).
+- Deliberately NOT renamed yet: Linux/macOS packaging, icons, `lpm` addons
+  tooling, upstream URLs in core messages, `.no-llms-allowed/` marker.
+  Tracked for Milestone 5 packaging, not M1.
 
 ## Policy
 

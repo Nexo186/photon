@@ -119,7 +119,7 @@ endif
 
 lite_includes += include_directories('.')
 
-executable('lite-xl',
+executable('photon',
     lite_sources + lite_rc,
     include_directories: lite_includes,
     dependencies: lite_deps,
