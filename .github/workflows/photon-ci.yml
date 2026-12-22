@@ -53,9 +53,7 @@ jobs:
             bash scripts/build.sh --release --forcefallback --portable -b build
             meson install -C build --destdir photon-bundle
       - name: Bundle
-        run: |
-          meson install -C build --destdir photon-bundle
-          tar -czf photon-linux-x86_64.tar.gz -C photon-bundle .
+        run: tar -czf photon-linux-x86_64.tar.gz -C build/photon-bundle .
       - uses: actions/upload-artifact@v4
         with:
           name: photon-linux-x86_64
